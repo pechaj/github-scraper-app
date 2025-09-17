@@ -1,19 +1,24 @@
 import { Cell, Row } from "react-aria-components";
 import type { serviceInfo } from "@/project-types/service-info";
 
+const statusIndicator = new Map([
+  ["Operational", "#228B22"],
+  ["Partial System Outage", "#E30E0E"],
+  ["Critical System Outage", "#ffffff"],
+]);
+
 export function StatusGridTile({ data }: { data: serviceInfo }) {
-  const statusIndicator: Record<string, string> = {
-    Operational: "#228B22",
-    "Partial System Outage": "#E30E0E",
-  };
+  const { id, name, status, updated_at } = data;
+
+  const statusColor = statusIndicator.get(status);
 
   return (
     <Row className="table-row">
-      <Cell>{data.id}</Cell>
-      <Cell>{data.name}</Cell>
-      <Cell>{data.status}</Cell>
-      <Cell style={{ backgroundColor: statusIndicator.Operational }} />
-      <Cell>{data.updated_at.toString()}</Cell>
+      <Cell>{id}</Cell>
+      <Cell>{name}</Cell>
+      <Cell>{status}</Cell>
+      <Cell style={{ backgroundColor: statusColor }} />
+      <Cell>{updated_at.toString()}</Cell>
     </Row>
   );
 }
